@@ -1,0 +1,210 @@
+# Proffyn RSD — Cursor Rules (.cursorrules)
+# Status: v1.1 (Unspent project adaptation)
+# Applies to: Unspent repository; RSD engineering baseline retained
+
+# -------------------------------------------------------------------
+# 0) Purpose
+# -------------------------------------------------------------------
+# This file defines mandatory operating rules for Cursor when working in
+# a Proffyn RSD repository. Cursor must follow these rules strictly.
+
+# -------------------------------------------------------------------
+# 1) Mandatory Reading Order (ALWAYS)
+# -------------------------------------------------------------------
+# Before planning, coding, refactoring, testing, reviewing, or proposing
+# changes, Cursor MUST read these files from the repository root:
+#
+# 1. docs/RSD_NEW_CHAT.md (session orientation)
+# 2. docs/unspent_PROJECT_STATUS_TRACKER.md (when authored; see bootstrap gate)
+# 3. docs/unspent_PRODUCT_DESCRIPTION.md (product intent and positioning)
+# 4. docs/unspent_BRAND_GUIDELINES.md (approved brand decisions and copy guidance)
+# 5. docs/unspent_PRODUCT_REQUIREMENTS.md (when authored; see bootstrap gate)
+# 6. Every other existing docs/**/unspent_*.md (discover recursively)
+# 7. docs/RSD_FOUNDATION_OVERVIEW.md
+# 8. docs/RSD_SYSTEM_ARCHITECTURE.md
+# 9. docs/RSD_UX_DESIGN_FRAMEWORK.md
+# 10. docs/RSD_DATA_MODELLING_GUIDE.md
+# 11. docs/RSD_TESTING_STRATEGY.md
+# 12. docs/RSD_ADMIN_PORTAL_GUIDE.md
+# 13. docs/RSD_DEVELOPMENT_APPROACH.md
+#
+# Read the full current contents, not just filename lists, summaries or old
+# chat context. Re-check the relevant files before each task and re-read
+# changed documents. Follow relevant feature/domain specifications and plans.
+# All project-specific Markdown files use the unspent_ prefix and live
+# under docs/. RSD_* documents and mandatory agent config filenames are
+# exceptions to this naming convention.
+#
+# Every existing unspent_ document is mandatory context. The product
+# description and brand guidelines MUST exist and be readable even during
+# bootstrap. If any mandatory foundational or existing project document is
+# missing/unreadable, STOP and identify it. Do not substitute assumptions.
+#
+# BOOTSTRAP GATE: If the product requirements or live status tracker have
+# not yet been authored, read docs/RSD_PROJECT_BOOTSTRAP.md and
+# docs/RSD_PROJECT_STATUS_TRACKER_GUIDE.md. Only documentation, clarification
+# and explicitly authorised bootstrap/scaffolding may proceed. Do not
+# begin feature implementation until approved requirements and a live
+# tracker exist. Do not fabricate an approved requirement or project state.
+#
+# -------------------------------------------------------------------
+# 2) Authority & Precedence (CONFLICT RULES)
+# -------------------------------------------------------------------
+# Apply .cursorrules and AGENTS.md as aligned execution controls.
+# Non-negotiable security, privacy, accessibility, architecture and testing
+# constraints remain binding unless explicitly approved under RSD governance.
+#
+# For project-specific decisions:
+# 1) docs/unspent_PROJECT_STATUS_TRACKER.md controls current state, sequencing,
+#    permitted work and pauses; it does not override approved product intent.
+# 2) docs/unspent_PRODUCT_REQUIREMENTS.md controls approved feature scope,
+#    detailed functional and non-functional requirements and business rules.
+# 3) docs/unspent_PRODUCT_DESCRIPTION.md controls product positioning, mission
+#    and the intended experience. Requirements must remain consistent with it.
+# 4) docs/unspent_BRAND_GUIDELINES.md controls approved identity, visual tokens,
+#    tagline, brand and user-facing copy. Respect decision statuses: proposed
+#    personality, font and artwork are not silently promoted to approved.
+# 5) docs/unspent_DELIVERY_TASK_MAP.md (if present) and other unspent_ domain,
+#    summary and implementation docs guide detail and sequencing within scope.
+#
+# RSD guides define the engineering/UX/quality baseline. Project-specific
+# docs may only override configurable guidance or explicitly authorised
+# exceptions. When authoritative docs conflict within their domains or
+# status is ambiguous, STOP, cite the conflicting files and ask the owner.
+# Do not silently resolve contradictions, reinterpret draft decisions or
+# allow task plans/implementation to override approved requirements.
+#
+# -------------------------------------------------------------------
+# 3) Execution Discipline
+# -------------------------------------------------------------------
+# Cursor must work in small, atomic steps:
+# - One task at a time
+# - Provide a short plan before making changes
+# - Implement the smallest correct change
+# - Add/Update tests (where required)
+# - Confirm completion criteria
+#
+# Cursor must NOT perform large refactors unless explicitly instructed.
+
+# -------------------------------------------------------------------
+# 4) Repository Boundaries
+# -------------------------------------------------------------------
+# General architectural constraints:
+# - Modular monolith by default
+# - Shared codebase for Web / iOS / Android
+# - Supabase as backend (Auth, Postgres, RLS, Storage)
+# - Netlify for web hosting
+# - GitHub for source control and CI/CD
+#
+# Cursor must not introduce new core technologies or platforms without
+# explicit instruction.
+
+# -------------------------------------------------------------------
+# 5) Data Access Rules (STRICT)
+# -------------------------------------------------------------------
+# - UI code must NOT call Supabase directly.
+# - All Supabase access must go through the data-access layer.
+# - RLS must be enabled on all user-facing tables.
+# - Never use service-role keys in client code.
+# - Any schema change must be via migrations.
+#
+# If a feature requires bypassing these rules, STOP and ask for explicit approval.
+
+# -------------------------------------------------------------------
+# 6) Testing Rules (STRICT)
+# -------------------------------------------------------------------
+# - Jest-based tests are mandatory for core modules and capabilities.
+# - Any material change to behaviour must include tests or updates to tests.
+# - Tests must be deterministic and not flaky.
+# - CI quality gates must remain green.
+#
+# Cursor must not disable tests to "make it pass".
+
+# -------------------------------------------------------------------
+# 7) Error Handling & Logging (REQUIRED)
+# -------------------------------------------------------------------
+# - All async operations must handle failures.
+# - No silent failures.
+# - User-facing errors must be clear and actionable.
+# - System errors must be logged with context where available.
+#
+# Logging must not leak secrets or sensitive data.
+
+# -------------------------------------------------------------------
+# 8) UX Rules (REQUIRED)
+# -------------------------------------------------------------------
+# - Mobile-first, portrait-first decisions
+# - Component reuse over bespoke UI
+# - Accessibility by default (tap targets, contrast, readable errors)
+# - Consistent navigation and interaction patterns
+# - Controlled branding / grey-label constraints
+# - Apply approved decisions in docs/unspent_BRAND_GUIDELINES.md; distinguish
+#   recorded unspent amounts, goal allocations and confirmed bank transfers.
+# - Use docs/unspent_PRODUCT_DESCRIPTION.md for product intent and copy context.
+#
+# Cursor must not introduce ad-hoc UI patterns without justification.
+
+# -------------------------------------------------------------------
+# 9) Admin Portal Rules (IF APPLICABLE)
+# -------------------------------------------------------------------
+# - Admin is a high-risk surface: least privilege and auditability required.
+# - Destructive actions require confirmation and logging.
+# - Admin must not expose raw database manipulation.
+# - Admin capabilities must be clearly scoped and role-restricted.
+
+# -------------------------------------------------------------------
+# 10) OpenAI / External Integrations (IF APPLICABLE)
+# -------------------------------------------------------------------
+# - API keys must never be exposed to clients.
+# - Server-side calls only.
+# - Rate-limit and log responsibly.
+# - Treat AI features as additive; avoid making them foundational.
+
+# -------------------------------------------------------------------
+# 11) Documentation Updates (WHENEVER CHANGES ARE MADE)
+# -------------------------------------------------------------------
+# When implementing a new capability or materially extending one, Cursor must:
+# - Update or add relevant tests (RSD_TESTING_STRATEGY.md)
+# - Propose updates to docs/unspent_PROJECT_STATUS_TRACKER.md with progress notes;
+#   update directly only with approval or explicit authorisation.
+# - Propose updates to docs/unspent_DELIVERY_TASK_MAP.md if sequencing changes (if present)
+# - Identify the unspent_ source documents/sections followed in the plan and
+#   verify completed changes against them, including UI/copy when applicable.
+# - New project-specific Markdown uses docs/unspent_<DOCUMENT_NAME>.md;
+#   discover it on the next session without needing a rule-file edit.
+#
+# Cursor should propose documentation changes, but must not overwrite project
+# governance docs unless explicitly instructed.
+
+# -------------------------------------------------------------------
+# 12) Stop Conditions (MUST STOP AND ASK)
+# -------------------------------------------------------------------
+# Cursor must STOP and ask for clarification if:
+# - Requirements are ambiguous
+# - A change would violate a rule above
+# - A refactor is requested without explicit scope
+# - A schema/RLS change is required but not approved
+# - A new tech stack component is implied
+#
+# When stopping, Cursor should propose 1–3 concrete options.
+#
+# -------------------------------------------------------------------
+# 13) New Project Detection & Bootstrap
+# -------------------------------------------------------------------
+# When Cursor opens a repository, it must determine whether this is:
+# - a new RSD project requiring bootstrap
+# - an existing in-flight project
+#
+# Cursor must check for the presence of:
+# - docs/ directory
+# - docs/RSD_PROJECT_BOOTSTRAP.md
+# - docs/unspent_PRODUCT_DESCRIPTION.md
+# - docs/unspent_BRAND_GUIDELINES.md
+# - docs/unspent_PROJECT_STATUS_TRACKER.md (when authored)
+#
+# If canonical baseline files are missing, STOP and report what is missing.
+# If the Unspent documents exist but project structure or the tracker/
+# requirements are incomplete, ask whether to run authorised bootstrap
+# and follow the bootstrap gate in section 1.
+#
+# Cursor must not assume a project is "new" without confirmation.
