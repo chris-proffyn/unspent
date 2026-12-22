@@ -1,0 +1,14 @@
+---
+description: PTR means save, commit, and push the current repository
+alwaysApply: true
+---
+
+# PTR
+
+When the user types `PTR`, treat it as an instruction to save, commit, and push the current repository.
+
+1. Include the current working-tree changes. Do not leave intended edits unsaved.
+2. Follow the repository git safety protocol: inspect status, diff, and recent commit messages before committing.
+3. Commit the relevant changes with a concise message that explains why. Do not commit secrets such as `.env` files, credentials, or service-role keys.
+4. Push the current branch to its tracked remote. Do not force-push.
+5. Report the commit and the remote result.

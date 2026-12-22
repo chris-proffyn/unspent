@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="logo-title logo-desc">
+<title id="logo-title">Unspent pocket mark - forest</title>
+<desc id="logo-desc">Unspent classic U pocket mark containing two coins.</desc>
+<path d="M24 26 V64 C24 86.0914 41.9086 104 64 104 C86.0914 104 104 86.0914 104 64 V26" fill="none" stroke="#203A34" stroke-width="12" stroke-linecap="round"/><circle cx="54" cy="73" r="14" fill="#203A34"/><circle cx="79" cy="52" r="11" fill="#203A34"/>
+</svg>

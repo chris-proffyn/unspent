@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Unspent",
-  description: "Didn't spend it, See it, Save it.",
+  description: "Didn't spend it? See it, Save it.",
 };
 
 export default function RootLayout({

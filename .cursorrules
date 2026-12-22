@@ -139,7 +139,7 @@
 # - Consistent navigation and interaction patterns
 # - Controlled branding / grey-label constraints
 # - Apply approved decisions in docs/unspent_BRAND_GUIDELINES.md; distinguish
-#   recorded unspent amounts, goal allocations and confirmed bank transfers.
+#   recorded unspent amounts, goal allocations and, in V2, confirmed bank transfers.
 # - Use docs/unspent_PRODUCT_DESCRIPTION.md for product intent and copy context.
 #
 # Cursor must not introduce ad-hoc UI patterns without justification.

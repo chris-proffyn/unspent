@@ -1,6 +1,6 @@
 # Unspent
 
-*Didn't spend it, See it, Save it.*
+*Didn't spend it? See it, Save it.*
 
 Unspent is a mobile application that helps people turn everyday spending decisions into meaningful savings.
 
@@ -10,7 +10,7 @@ Through an intuitive, visual interface, users can quickly identify everyday item
 
 Unspent provides default item pricing, personalised savings insights, achievable challenges and positive reinforcement to encourage more intentional spending habits.
 
-With Unspent Plus, accumulated savings are automatically transferred between the user's existing bank accounts using secure Open Banking technology.
+Unspent Plus, planned for V2, will transfer accumulated savings between the user's existing bank accounts using secure Open Banking technology. V1 records and allocates unspent amounts; it does not move money.
 
 Unspent never holds customer funds.
 

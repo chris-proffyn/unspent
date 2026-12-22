@@ -10,7 +10,7 @@
 
 ### Unspent project-document binding
 
-Before applicable work, read [unspent_PRODUCT_DESCRIPTION.md](unspent_PRODUCT_DESCRIPTION.md), [unspent_BRAND_GUIDELINES.md](unspent_BRAND_GUIDELINES.md) and all other current project-specific documents required by root `.cursorrules` and `AGENTS.md`. Model only approved product behaviour; confirm meanings of recorded amounts, allocations and transfers against the project sources before implementing domain invariants.
+Before applicable work, read [unspent_PRODUCT_DESCRIPTION.md](unspent_PRODUCT_DESCRIPTION.md), [unspent_BRAND_GUIDELINES.md](unspent_BRAND_GUIDELINES.md) and all other current project-specific documents required by root `.cursorrules` and `AGENTS.md`. Model only approved product behaviour; confirm meanings of recorded amounts and allocations, and in V2 transfers, against the project sources before implementing domain invariants.
 
 The engineering rules below retain the reusable RSD baseline; the Unspent binding is specific to this project copy.
 

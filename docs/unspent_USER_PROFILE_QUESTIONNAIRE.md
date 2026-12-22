@@ -1,8 +1,8 @@
 # Unspent User Profile Questionnaire
 
-**Version:** 0.1  
+**Version:** 0.5  
 **Date:** 22 December 2026  
-**Status:** Proposed onboarding design for product-owner review. Not yet an approved V1 requirement or implementation specification.
+**Status:** Owner decisions recorded on 22 December 2026. Include the questionnaire. User validation of completion time, abandonment and usefulness can happen later. Banking connection and payment settings are V2 Plus journeys. This is not an implementation specification.
 
 ## 1. Objective
 
@@ -122,7 +122,7 @@ Don't request a workplace, address, precise location or actual transaction histo
 
 **Control:** Single-select suggested amounts; localise to the approved launch currency.
 
-Illustrative GBP options:
+Approved GBP options:
 
 - £5
 - £10
@@ -172,7 +172,7 @@ Illustrative summary (render from actual answers only):
 **Primary action:** **Make my first unspent**  
 **Optional action:** **Review my goals and favourites**
 
-Offer to create user-approved starting favourites, goals and recurring opportunities based on the answers. Never automatically create a recurring schedule, claim a saving, enable notifications or initiate a bank transfer without the relevant confirmation and permission.
+Offer to create user-approved starting favourites, goals and recurring opportunities based on the answers. Never automatically create a recurring schedule, claim a saving or enable notifications without the relevant confirmation and permission. Bank transfers are a V2 Plus journey and must not start from questionnaire answers.
 
 If the questionnaire is skipped, start with the general Unspent experience. Don't fabricate profile answers, goals or habits.
 
@@ -206,20 +206,22 @@ The above describes product data concepts. Database schema, access controls, val
 ### Data minimisation and lifecycle
 
 - Do not ask for income, bank balance, account numbers, debt, employment details, home address, health information or precise transaction history in initial onboarding.
-- Banking connection and payment settings remain separate Plus journeys, not questionnaire questions.
+- Banking connection and payment settings remain separate V2 Plus journeys, not questionnaire questions.
 - Store only what a user voluntarily provides and needs to support the agreed experience. Missing/declined answers are valid states, not zero or negative answers.
 - Allow users to review, edit and remove answers in their profile; avoid assuming that their spending patterns stay static.
 - Explain in plain language how answers personalise their experience.
 - Any new data source, profiling use, notification behaviour or privacy/retention requirement must be approved and validated before implementation.
 
-## 6. Open decisions
+## 6. Owner decisions
 
-- Confirm whether this questionnaire should appear on first launch, after the first recorded event, or offer both paths.
-- Confirm maximum initial habits/goals and whether suggested choices should come from the approved catalogue.
-- Confirm frequency/category taxonomy, launch currency, target amount options and reminder preferences.
-- Confirm which user-approved answers seed favourites, pots and recurring opportunities; separate suggestion from creation.
-- Confirm optional motivational preferences and whether profile completion is revisited over time.
-- Validate completion time, abandonment and usefulness with representative users before making this part of the V1 baseline.
+| Question | Decision | Status |
+|---|---|---|
+| 1. When does the questionnaire appear? | On first launch, and on later app launches, until the user answers the questions or dismisses the questionnaire. | Decided |
+| 2. How many initial habits and goals, and where do suggestions come from? | Start with a maximum of 3. Suggestions come from the approved catalogue. | Decided |
+| 3. Frequency, category taxonomy, launch currency, target amounts and reminder preferences | Approved as written in this document. Launch currency is GBP. | Decided |
+| 4. Which answers may seed favourites, pots and recurring opportunities? | After the user confirms, questionnaire answers may create starting favourites, pots and recurring opportunities. Nothing is created without that confirmation. | Decided |
+| 5. Motivational preferences and later profile completion | Later. Not part of the current questionnaire scope. | Deferred |
+| 6. Validate completion time, abandonment and usefulness with users before V1 baseline | Include the questionnaire. Validation can happen later. | Decided |
 
 ## 7. Suggested validation
 

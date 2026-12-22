@@ -1,0 +1,14 @@
+import type { EnvMap } from "@unspent/data";
+
+export function readMobileEnv(): EnvMap {
+  return {
+    EXPO_PUBLIC_SUPABASE_URL: process.env.EXPO_PUBLIC_SUPABASE_URL,
+    EXPO_PUBLIC_SUPABASE_ANON_KEY: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
+    EXPO_PUBLIC_OPEN_FOOD_FACTS_BASE_URL:
+      process.env.EXPO_PUBLIC_OPEN_FOOD_FACTS_BASE_URL,
+    EXPO_PUBLIC_OPEN_PRICES_BASE_URL:
+      process.env.EXPO_PUBLIC_OPEN_PRICES_BASE_URL,
+    EXPO_PUBLIC_CATALOGUE_USER_AGENT:
+      process.env.EXPO_PUBLIC_CATALOGUE_USER_AGENT,
+  };
+}

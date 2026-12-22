@@ -8,11 +8,11 @@ export default function Home() {
     >
       <p className="text-sm font-medium tracking-wide">Unspent</p>
       <h1 className="mt-3 max-w-md text-center text-3xl font-semibold">
-        Didn&apos;t spend it, See it, Save it.
+        Didn&apos;t spend it? See it, Save it.
       </h1>
       <p className="mt-4 max-w-md text-center text-base leading-7">
-        Project setup is in place. Feature development starts after the product
-        requirements are approved.
+        Authentication is being built for the mobile apps. This web page remains
+        a secondary placeholder.
       </p>
     </main>
   );

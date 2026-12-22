@@ -1,19 +1,19 @@
 # Unspent Brand Guidelines
 
-**Version:** 0.1  
+**Version:** 0.5  
 **Date:** 22 December 2026  
-**Status:** Working baseline. Brand name, tagline, palette and logo concept agreed; personality, typography and final artwork proposed or pending approval.
+**Status:** Working baseline. Brand name, tagline, palette, logo concept and logo artwork agreed. Personality and application UI typography remain proposed. Tagline punctuation updated to the owner-approved question form on 22 December 2026. Logo artwork in `packages/ui/assets/unspent-logo-assets` approved by the product owner on 22 December 2026.
 
 ## 1. Brand identity
 
 | Element | Definition | Status |
 |---|---|---|
 | Product name | Unspent | Agreed |
-| Tagline | Didn't spend it, See it, Save it. | Agreed |
-| Logo | The classic pocket (concept A): a rounded U containing two coins | Concept agreed; artwork pending |
+| Tagline | Didn't spend it? See it, Save it. | Agreed |
+| Logo | The classic pocket (concept A): a rounded U containing two coins | Artwork approved |
 | Primary colour | Jade | Agreed |
 | Secondary colour | Lime | Agreed |
-| Wordmark | `unspent` in lowercase | Proposed |
+| Wordmark | `unspent` in lowercase, Nunito Bold in the approved logo artwork | Approved for logo use |
 | Brand personality | Positive, empowering, approachable, trustworthy, quietly playful | Proposed |
 
 ### Purpose
@@ -22,15 +22,15 @@ Unspent helps people turn everyday spending decisions into meaningful savings. I
 
 ### Tagline
 
-> Didn't spend it, See it, Save it.
+> Didn't spend it? See it, Save it.
 
 Use this exact wording, punctuation and capitalisation for the primary tagline.
 
 The three parts express the product journey:
 
-1. **Didn't spend it:** recognise a conscious spending decision.
+1. **Didn't spend it?** recognise a conscious spending decision.
 2. **See it:** record and visualise the amount not spent.
-3. **Save it:** allocate it towards a goal or transfer money between existing accounts, where the relevant feature is available and the transfer succeeds.
+3. **Save it:** allocate it towards a goal. In V2, where Plus is available and a transfer succeeds, money may also be moved between existing accounts.
 
 The tagline is an invitation, not a claim that every recorded amount has already been transferred or saved in a bank account.
 
@@ -43,7 +43,7 @@ Unspent should feel like an encouraging companion that celebrates small choices,
 | Positive | Celebrate what users have achieved, however small. | Guilt, shame, failure language or judging purchases. |
 | Empowering | Help users see their choices and choose their own goals; leave control with the user. | Prescriptive advice, pressure or financial moralising. |
 | Approachable | Use plain, friendly language, clear visuals and familiar everyday examples. | Banking jargon, complicated instructions or a clinical tone. |
-| Trustworthy | Distinguish recorded unspent amounts, allocations and confirmed bank transfers. Be clear about costs, permissions and status. | Overpromising, ambiguous financial claims or implying that recorded amounts are held by Unspent. |
+| Trustworthy | Distinguish recorded unspent amounts, allocations and, in V2, confirmed bank transfers. Be clear about costs, permissions and status. | Overpromising, ambiguous financial claims or implying that recorded amounts are held by Unspent. |
 | Quietly playful | Make small wins visible and satisfying through simple, restrained celebrations. | Childish visuals, noisy gamification, addictive streak mechanics or excessive celebration. |
 
 ### Emotional experience
@@ -72,8 +72,8 @@ Users should feel encouraged, in control, capable and proud of progress. The exp
 | Confirm a recorded amount | "£3.20 recorded. Nice work!" | "£3.20 in your bank!" when no transfer has been confirmed. |
 | Recurring prompt | "Did you skip your usual coffee today?" | "Don't break your streak." |
 | Savings goal | "You're another £5 closer to your holiday." | "You must save more." |
-| Bank transfer succeeded | "£5 transferred to your savings account." | "We have saved your money for you." |
-| Transfer failed | "Your transfer didn't go through. Your recorded amount is still here." | "Oops! Something went wrong." with no explanation. |
+| Bank transfer succeeded (V2) | "£5 transferred to your savings account." | "We have saved your money for you." |
+| Transfer failed (V2) | "Your transfer didn't go through. Your recorded amount is still here." | "Oops! Something went wrong." with no explanation. |
 
 Copy must reflect actual system states and must not suggest that money has been transferred or is held when it has not. Positive reinforcement must not encourage foregoing essential food, healthcare or other necessary spending.
 
@@ -137,24 +137,25 @@ The mark should be:
 - Currency-independent: no specific currency symbols required.
 - Distinct in a single colour, as well as in the full brand palette.
 
-### Proposed treatments
+### Approved treatments
 
 - Standalone mark in Jade.
 - Horizontal lockup: Jade mark with Forest lowercase wordmark on a light background.
-- Reversed lockup on Forest: light or Lime mark with white wordmark, subject to final artwork decisions.
+- Reversed lockup on Forest: Lime mark with white wordmark.
 - Mobile app icon: Jade rounded-square background with white pocket and Lime coins.
 - Monochrome versions for settings where colour reproduction is limited.
 
 ### Logo governance
 
-- The concept is agreed, but final vector artwork, exact geometry, clear-space rules and minimum reproduction sizes are not yet approved.
-- Validate the mark at small mobile and web icon sizes, including 24 px, before finalisation.
+- The product owner approved the logo artwork in `packages/ui/assets/unspent-logo-assets` on 22 December 2026.
+- Canonical masters are the SVG, PNG, app-icon, favicon and print files in that pack.
+- Clear-space and minimum-size guidance in the asset pack should still be checked on real application screens.
 - Do not distort, rotate, stretch, add effects or introduce unapproved colours.
-- Produce master SVGs and platform-specific icon exports when the final logo is approved.
+- The approved tagline is "Didn't spend it? See it, Save it." The exported tagline lockups still show the earlier comma punctuation and must be updated before those lockups are used.
 
-## 6. Typography (proposed)
+## 6. Typography
 
-The wordmark should use a modern, rounded sans-serif style in lowercase, to support an approachable and contemporary identity. The exact typeface and artwork remain open.
+The approved logo wordmark uses Nunito Bold, lowercase, converted to vector outlines in the logo artwork. The logo tagline lockups use Nunito Regular outlines.
 
 For the application interface, retain the shared RSD typography scale and approved font-family tokens. Any additional font or typographic customisation requires explicit approval and should be accessible, legible and appropriately licensed.
 
@@ -178,13 +179,15 @@ The product description establishes Unspent's mission and positioning. The brand
 ## 9. Open decisions
 
 - Confirm or refine the proposed brand personality and tone of voice.
-- Approve the final vector logo and app icon artwork.
-- Confirm the wordmark typography and any font licensing.
-- Finalise approved logo variants, exclusion zone and minimum sizes.
-- Validate brand token mapping and accessibility in real components.
+- Update the approved tagline lockups so they use "Didn't spend it? See it, Save it."
+- Validate clear space, minimum sizes, brand token mapping and accessibility in real components.
 
 ## 10. Change history
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 22 December 2026 | Recorded agreed tagline, palette and classic pocket concept; added proposed brand personality, tone of voice and design guidance. |
+| 0.2 | 22 December 2026 | Owner confirmed the tagline punctuation as "Didn't spend it? See it, Save it." Personality, wordmark typography and final artwork remain proposed or pending. |
+| 0.3 | 22 December 2026 | Owner approved the logo artwork pack. Logo wordmark recorded as Nunito Bold outlines. Tagline lockups still need the approved question-mark punctuation. Personality and application UI typography remain proposed. |
+| 0.4 | 22 December 2026 | Updated the Save it journey so V1 allocates to a goal. Bank transfers are described as a V2 capability. |
+| 0.5 | 22 December 2026 | Marked bank-transfer copy examples and the trustworthy distinction of confirmed transfers as V2. |

@@ -1,6 +1,6 @@
 # Unspent
 
-*Didn't spend it, See it, Save it.*
+*Didn't spend it? See it, Save it.*
 
 Unspent is a mobile application that helps people recognise, record and benefit from purchases they have consciously chosen not to make, or where they have chosen a lower-cost alternative.
 
@@ -8,7 +8,7 @@ Unspent never holds customer funds.
 
 ## Project status
 
-This repository has the RSD bootstrap structure, shared packages, Expo mobile app, Next.js web app, Jest tests and CI workflow. Product requirements remain a draft pending owner approval. Feature development is blocked until that baseline is approved and the applicable decisions are resolved.
+This repository has the RSD bootstrap structure, shared packages, Expo mobile app, Next.js web app, Jest tests and CI workflow. The V1 product requirements baseline is approved. Remaining TBC items stay open until the related feature build begins. V1 records and allocates unspent amounts. Plus and intra-bank transfers are V2. The authentication domain specification is approved, and `US-D11` and eligibility decisions are recorded. Authentication coding is authorised. Later capabilities remain blocked until their domain specifications are approved.
 
 See:
 
@@ -16,6 +16,7 @@ See:
 - [docs/unspent_BRAND_GUIDELINES.md](docs/unspent_BRAND_GUIDELINES.md)
 - [docs/unspent_PRODUCT_REQUIREMENTS.md](docs/unspent_PRODUCT_REQUIREMENTS.md)
 - [docs/unspent_PROJECT_STATUS_TRACKER.md](docs/unspent_PROJECT_STATUS_TRACKER.md)
+- [docs/unspent_AUTHENTICATION_DOMAIN.md](docs/unspent_AUTHENTICATION_DOMAIN.md)
 
 ## Repository structure
 
@@ -52,7 +53,7 @@ Shared logic belongs in `packages/`. UI code must not call Supabase directly.
 - GitHub for source control and CI/CD
 - Jest-based testing
 
-Supabase, Netlify and other external services are not provisioned yet.
+The development Supabase project is provisioned. Netlify and other external services are not provisioned yet.
 
 ## Getting started
 
@@ -73,4 +74,4 @@ npm run build:web
 
 Copy `.env.example` to a local env file only after a development Supabase project exists. Use public anon keys in client apps. Never commit secrets or service-role keys.
 
-Do not begin feature implementation until the product owner approves the requirements baseline and authorises the next delivery step.
+Authentication implementation is authorised. Do not begin later feature implementation until the relevant domain specification is approved and the owner authorises that delivery step.
