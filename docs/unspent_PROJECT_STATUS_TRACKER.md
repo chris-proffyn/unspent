@@ -14,7 +14,7 @@ Read alongside [unspent_PRODUCT_DESCRIPTION.md](unspent_PRODUCT_DESCRIPTION.md),
 |---|---|
 | Phase | Product discovery and requirements definition / project bootstrap |
 | Current focus | Review and approve V1 product requirements; resolve key scope and feasibility dependencies. |
-| Project documents | Product description, brand guidelines, draft product requirements and this live status tracker are available in `docs/`. |
+| Project documents | Product description, brand guidelines, draft product requirements, proposed user-profile questionnaire and this live status tracker are available in `docs/`. |
 | Repository setup | Canonical RSD structure is present. Owner-authorised scaffolding uses npm workspaces, Expo for iOS/Android, Next.js for web, shared `ui`/`data`/`utils` packages, Jest, lint, typecheck and a GitHub Actions workflow. Local quality checks passed. External Supabase and Netlify environments are not provisioned. |
 | Feature development | **Blocked pending approval of the product requirements baseline and scope-specific decisions.** |
 | Payment integration | **Blocked pending payment feasibility and authorisation/safety discovery.** Intra-bank transfers remain a required V1 differentiator. |
@@ -66,6 +66,7 @@ For full decision detail, use the decision register in the product requirements 
 - [x] Product owner reports extracting the documentation bundle into the project root.
 - [x] Initial draft `unspent_PRODUCT_REQUIREMENTS.md` created.
 - [x] Initial live `unspent_PROJECT_STATUS_TRACKER.md` created.
+- [x] Proposed `unspent_USER_PROFILE_QUESTIONNAIRE.md` is present for review. It is not an approved V1 requirement.
 - [x] Confirm latest standalone project documents are placed in the repository's `docs/` directory.
 - [x] Verify root agent rules and canonical RSD directory structure in actual repository, including `apps/`, `packages/`, `supabase/` as applicable to authorised bootstrap.
 - [ ] Verify repository state, version control, development tooling, environments and CI setup before marking bootstrap complete. Local tooling and the CI workflow are in place; GitHub Actions has not yet been confirmed on the remote, and Supabase/Netlify environments are not provisioned.
@@ -181,4 +182,4 @@ A task is not complete until its required approval, implementation and test/veri
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 22 December 2026 | Initial tracker created. Recorded confirmed documentation progress and reported archive extraction; identified remaining approval/feasibility gates and proposed capability sequence. No coding, provider feasibility or bootstrap verification claimed. |
-| 0.2 | 22 December 2026 | Recorded authorised repository scaffolding: canonical structure, Expo/Next.js app shells, shared packages, local lint/Jest/typecheck/web build, and CI workflow. Requirements remain draft. External environments not provisioned. Feature development remains blocked. |
+| 0.2 | 22 December 2026 | Recorded authorised repository scaffolding: canonical structure, Expo/Next.js app shells, shared packages, local lint/Jest/typecheck/web build, and CI workflow. Noted the proposed user-profile questionnaire as unapproved. Requirements remain draft. External environments not provisioned. Feature development remains blocked. |
