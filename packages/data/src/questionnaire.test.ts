@@ -32,7 +32,7 @@ describe("questionnaire helpers", () => {
     expect(answers.weeklyAim.amountPence).toBeNull();
   });
 
-  it("limits goals and habits to three", () => {
+  it("limits goals to three and keeps every selected habit", () => {
     const answers = normaliseQuestionnaireAnswers({
       goals: [
         { key: "holiday" },
@@ -49,7 +49,56 @@ describe("questionnaire helpers", () => {
     });
 
     expect(answers.goals).toHaveLength(3);
-    expect(answers.habits).toHaveLength(3);
+    expect(answers.habits).toHaveLength(4);
+  });
+
+  it("accepts more than three selected habits", () => {
+    const result = validateQuestionnaireAnswers({
+      ...emptyQuestionnaireAnswers(),
+      habits: [
+        {
+          key: "snacks-and-treats",
+          customLabel: null,
+          frequency: null,
+          typicalPricePence: null,
+          priceUnknown: false,
+          changePreference: null,
+          listedItems: [],
+        },
+        {
+          key: "lunch-on-the-go",
+          customLabel: null,
+          frequency: null,
+          typicalPricePence: null,
+          priceUnknown: false,
+          changePreference: null,
+          listedItems: [],
+        },
+        {
+          key: "shopping",
+          customLabel: null,
+          frequency: null,
+          typicalPricePence: null,
+          priceUnknown: false,
+          changePreference: null,
+          listedItems: [],
+        },
+        {
+          key: "entertainment",
+          customLabel: null,
+          frequency: null,
+          typicalPricePence: null,
+          priceUnknown: false,
+          changePreference: null,
+          listedItems: [],
+        },
+      ],
+    });
+
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.data.habits).toHaveLength(4);
+    }
   });
 
   it("skips the routine step when habits are unanswered or not sure yet", () => {
@@ -96,6 +145,51 @@ describe("questionnaire helpers", () => {
     expect(answers.habits[0]?.priceUnknown).toBe(true);
   });
 
+  it("keeps listed subscriptions and the reduce-spend preference", () => {
+    const answers = normaliseQuestionnaireAnswers({
+      habits: [
+        {
+          key: "subscriptions",
+          frequency: "most_days",
+          typicalPricePence: 1399,
+          changePreference: "reduce_overall_spend",
+          listedItems: [
+            { key: "Su-001", label: "Netflix Standard", source: "catalogue" },
+            { key: "custom:broadband", label: "Broadband", source: "custom" },
+            { key: "Su-001", label: "Netflix Standard", source: "catalogue" },
+          ],
+        },
+      ],
+    });
+
+    expect(answers.habits[0]).toEqual({
+      key: "subscriptions",
+      customLabel: null,
+      frequency: null,
+      typicalPricePence: null,
+      priceUnknown: false,
+      changePreference: "reduce_overall_spend",
+      listedItems: [
+        { key: "Su-001", label: "Netflix Standard", source: "catalogue" },
+        { key: "custom:broadband", label: "Broadband", source: "custom" },
+      ],
+    });
+  });
+
+  it("drops a purchase-style change preference on subscriptions", () => {
+    const answers = normaliseQuestionnaireAnswers({
+      habits: [
+        {
+          key: "subscriptions",
+          changePreference: "buy_less_often",
+        },
+      ],
+    });
+
+    expect(answers.habits[0]?.changePreference).toBeNull();
+    expect(answers.habits[0]?.listedItems).toEqual([]);
+  });
+
   it("selects starting favourite categories only from catalogue habits", () => {
     expect(
       startingFavouriteCategoryKeys({
@@ -108,6 +202,7 @@ describe("questionnaire helpers", () => {
             typicalPricePence: null,
             priceUnknown: false,
             changePreference: null,
+            listedItems: [],
           },
           {
             key: "something-else",
@@ -116,6 +211,7 @@ describe("questionnaire helpers", () => {
             typicalPricePence: null,
             priceUnknown: false,
             changePreference: null,
+            listedItems: [],
           },
         ],
       }),

@@ -1,8 +1,8 @@
 # Unspent Catalogue Search Access Paths
 
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 22 December 2026  
-**Status:** Documents the allowed and denied access paths for the implemented catalogue search domain. Search reads the published Unspent catalogue and the signed-in user's custom items. Client apps must not call Supabase or Open Food Facts directly.
+**Status:** Documents the allowed and denied access paths for the implemented catalogue search domain. Search reads the published Unspent catalogue and the signed-in user's custom items. Consumer client apps must not write shared catalogue data. An authorised administrator may write catalogue items through the admin portal. Client apps must not call Supabase or Open Food Facts directly.
 
 ## 1. Sources
 
@@ -40,18 +40,18 @@
 | Signed-out user | Read published catalogue items | `select` on `public.catalogue_items` as `anon` | Denied |
 | Signed-out user | Read custom items | `select` on `public.custom_items` as `anon` | Denied |
 | Authenticated user A | Read user B's custom items | `select` where `user_id` is not `auth.uid()` | Denied; no row returned |
-| Authenticated user | Write shared catalogue data | `insert`, `update` or `delete` on `public.catalogue_items` | Denied |
+| Authenticated consumer | Write shared catalogue data | `insert`, `update` or `delete` on `public.catalogue_items` | Denied |
 | Client app | Direct Supabase or Open Food Facts call from UI | UI importing `@supabase/supabase-js` or calling Open Food Facts | Not permitted |
 | Client app | Service-role access | Reading or logging a service-role key | Not permitted |
 
 ## 5. Enforcement
 
 - RLS remains enabled on `public.catalogue_items` and `public.custom_items`.
-- Authenticated users may `select` published catalogue items. They have no write grant on `public.catalogue_items`.
+- Authenticated users may `select` published catalogue items. Authenticated users have insert and update grants on `public.catalogue_items`. RLS allows those writes only when `is_admin()` is true. Search still reads published items only.
 - Custom-item reads remain owner-only.
 - UI code must call `packages/data`, not Supabase or Open Food Facts directly.
 - Client-side checks are not a security control.
-- No schema change was required for this first search implementation.
+- No schema change was required for this first search implementation. Later admin portal migrations added catalogue insert and update grants, restricted by RLS.
 
 ## 6. Verification status
 
@@ -64,3 +64,4 @@
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 22 December 2026 | Documented the allowed and denied access paths for implemented Unspent catalogue search. |
+| 0.2 | 22 December 2026 | Recorded that authenticated catalogue insert and update grants exist, and that RLS still denies consumer writes. Search continues to read published items only. |

@@ -42,6 +42,16 @@ function createClientMock() {
     functions: {
       invoke: jest.fn(),
     },
+    from: jest.fn(() => ({
+      select: jest.fn(() => ({
+        eq: jest.fn(() => ({
+          maybeSingle: jest.fn().mockResolvedValue({
+            data: { disabled_at: null },
+            error: null,
+          }),
+        })),
+      })),
+    })),
   } as unknown as SupabaseClient;
 }
 
@@ -89,6 +99,34 @@ describe("createAuthOperations", () => {
     });
     expect(JSON.stringify(result)).not.toContain("access-token");
     expect(JSON.stringify(result)).not.toContain("secret-pass");
+  });
+
+  it("rejects sign-in when the account is disabled", async () => {
+    const client = createClientMock();
+    (client.auth.signInWithPassword as jest.Mock).mockResolvedValue({
+      data: { user: createUser(), session: createSession() },
+      error: null,
+    });
+    (client.auth.signOut as jest.Mock).mockResolvedValue({ error: null });
+    (client.from as jest.Mock).mockReturnValue({
+      select: jest.fn(() => ({
+        eq: jest.fn(() => ({
+          maybeSingle: jest.fn().mockResolvedValue({
+            data: { disabled_at: "2026-12-22T00:00:00.000Z" },
+            error: null,
+          }),
+        })),
+      })),
+    });
+
+    const auth = createAuthOperations(client);
+    await expect(
+      auth.signIn({ email: "alex@example.com", password: "secret-pass" }),
+    ).resolves.toEqual({
+      ok: false,
+      message: "This account is disabled. Contact support if you need help.",
+    });
+    expect(client.auth.signOut).toHaveBeenCalled();
   });
 
   it("treats a missing session as signed out", async () => {

@@ -1,3 +1,4 @@
+import { createAdminOperations } from "./admin";
 import { createAuthOperations } from "./auth";
 import { createCatalogueOperations } from "./catalogue";
 import { createCatalogueSearchOperations } from "./catalogueSearch";
@@ -27,6 +28,7 @@ export function createAppDataAccess(
 
   return {
     auth: createAuthOperations(client),
+    admin: createAdminOperations(client),
     workspace: createWorkspaceOperations(client),
     catalogue: createCatalogueOperations(client),
     publishedCatalogue: createPublishedCatalogueOperations(client),

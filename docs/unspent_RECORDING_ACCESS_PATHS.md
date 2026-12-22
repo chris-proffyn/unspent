@@ -1,6 +1,6 @@
 # Unspent Recording Access Paths
 
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 22 December 2026  
 **Status:** Documents the allowed and denied access paths for the implemented recording domain. Recorded events belong to the authenticated user. Client apps must not call Supabase directly.
 
@@ -39,6 +39,7 @@
 | Authenticated owner | Update or delete an event included in an account transfer | Application update or delete while `included_in_account_transfer` is true | Refused before the write |
 | Client app | Direct Supabase call from UI | UI importing `@supabase/supabase-js` | Not permitted |
 | Client app | Service-role access | Reading or logging a service-role key | Not permitted |
+| Administrator | Read another user's recorded events | Any admin select of `public.recorded_events` | Denied; there is no administrator select policy |
 
 ## 5. Enforcement
 
@@ -60,3 +61,4 @@
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 22 December 2026 | Documented the allowed and denied access paths for the implemented recording domain. |
+| 0.2 | 22 December 2026 | Recorded that an administrator cannot read another user's recorded events. |

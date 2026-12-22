@@ -1,6 +1,6 @@
 # Unspent Authentication and Account Lifecycle Domain
 
-**Version:** 0.7  
+**Version:** 0.8  
 **Date:** 22 December 2026  
 **Status:** Approved by the product owner on 22 December 2026. `US-D11` and eligibility decisions are recorded. Coding was authorised on 22 December 2026. The development Supabase project is provisioned. Open Food Facts and Open Prices are approved V1 data sources.
 
@@ -41,7 +41,7 @@ Read with:
 
 - Catalogue, recording, recurrence, dashboard, pots, encouragement and questionnaire implementation.
 - Plus, bank-account connection and intra-bank transfers. Those are V2.
-- Admin portal user management. Admin disable and locked-out support are recorded operational decisions, but admin portal implementation still requires a separate scope decision.
+- Admin portal user management. Admin disable and locked-out support are recorded operational decisions. Those journeys belong to the approved admin portal domain.
 - Live Netlify provisioning. The owner will provision that later. The development Supabase project is provisioned.
 - Updating the public privacy policy. That update must be in place before production launch.
 
@@ -177,3 +177,4 @@ A development Supabase project is required before live authentication, email ver
 | 0.5 | 22 December 2026 | Recorded owner authorisation to begin authentication coding. |
 | 0.6 | 22 December 2026 | Recorded that the development Supabase project is provisioned. Password-reset completion remains on hold. |
 | 0.7 | 22 December 2026 | Recorded owner approval of Open Food Facts and Open Prices as V1 data sources. |
+| 0.8 | 22 December 2026 | Recorded that admin portal user management belongs to the approved admin portal domain. Authentication coding remains unchanged. |

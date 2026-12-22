@@ -1,8 +1,8 @@
 # Unspent User Profile Questionnaire
 
-**Version:** 0.5  
+**Version:** 0.7  
 **Date:** 22 December 2026  
-**Status:** Owner decisions recorded on 22 December 2026. Include the questionnaire. User validation of completion time, abandonment and usefulness can happen later. Banking connection and payment settings are V2 Plus journeys. This is not an implementation specification.
+**Status:** Owner decisions recorded on 22 December 2026. Include the questionnaire. User validation of completion time, abandonment and usefulness can happen later. Banking connection and payment settings are V2 Plus journeys. On 22 December 2026 the owner removed the Q2 purchase-selection cap. Q1 goals stay capped at three. On 22 December 2026 the owner decided that Q3 subscriptions are listed, not treated as a regular purchase. This is not an implementation specification.
 
 ## 1. Objective
 
@@ -46,7 +46,7 @@ Secondary action: **Skip for now**
 
 ### Q2. Which little purchases could add up for you?
 
-**Helper text:** Choose up to three you make regularly and might like to track.
+**Helper text:** Choose the ones you make regularly and might like to track.
 
 **Control:** Visual catalogue tiles, multi-select.
 
@@ -70,7 +70,7 @@ Use recognisable images and text labels. The selection is a starting point, not 
 
 **Helper text:** A rough idea is fine.
 
-For each selected habit (maximum three), show a compact, editable card.
+For each selected habit, show a compact, editable card.
 
 **Example:** ☕ Coffee on the go
 
@@ -93,9 +93,13 @@ For each selected habit (maximum three), show a compact, editable card.
 - Buy it less often
 - Just keep track for now
 
+**Subscriptions card:** Subscriptions are services someone sets up, and people often have more than one. Do not ask how often they buy a subscription or what one purchase normally costs. Ask which subscriptions they have. Offer the published catalogue subscription items, and allow adding their own names, including services that are not in the catalogue. Do not invent catalogue items. Optional saving choices for subscriptions:
+- Reduce overall subscription spend
+- Just keep track for now
+
 Use a single compact step with repeatable cards; do not require answers for every selected habit. If Q2 is skipped or "Not sure yet", skip this screen.
 
-**Profile fields per habit:** category/item, purchase frequency band, typical user-confirmed price in applicable currency (nullable), change preference, price provenance and confirmation state.
+**Profile fields per habit:** category/item, purchase frequency band, typical user-confirmed price in applicable currency (nullable), change preference, price provenance and confirmation state. For subscriptions, store the listed catalogue or custom subscription names instead of a purchase frequency or typical purchase price.
 
 ### Q4. When do these little purchases usually happen?
 
@@ -217,7 +221,7 @@ The above describes product data concepts. Database schema, access controls, val
 | Question | Decision | Status |
 |---|---|---|
 | 1. When does the questionnaire appear? | On first launch, and on later app launches, until the user answers the questions or dismisses the questionnaire. | Decided |
-| 2. How many initial habits and goals, and where do suggestions come from? | Start with a maximum of 3. Suggestions come from the approved catalogue. | Decided |
+| 2. How many initial habits and goals, and where do suggestions come from? | Start with a maximum of 3 goals. Q2 habits have no selection cap. Suggestions come from the approved catalogue. | Decided |
 | 3. Frequency, category taxonomy, launch currency, target amounts and reminder preferences | Approved as written in this document. Launch currency is GBP. | Decided |
 | 4. Which answers may seed favourites, pots and recurring opportunities? | After the user confirms, questionnaire answers may create starting favourites, pots and recurring opportunities. Nothing is created without that confirmation. | Decided |
 | 5. Motivational preferences and later profile completion | Later. Not part of the current questionnaire scope. | Deferred |

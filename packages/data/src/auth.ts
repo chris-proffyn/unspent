@@ -114,6 +114,35 @@ export function mapAuthFailure(
   return { ok: false, message };
 }
 
+async function rejectDisabledAccount(
+  client: SupabaseClient,
+  userId: string,
+): Promise<AuthFailure | null> {
+  const profile = await client
+    .from("profiles")
+    .select("disabled_at")
+    .eq("id", userId)
+    .maybeSingle();
+
+  if (profile.error) {
+    await client.auth.signOut();
+    return {
+      ok: false,
+      message: "Unable to check this account. Try again.",
+    };
+  }
+
+  if (profile.data?.disabled_at) {
+    await client.auth.signOut();
+    return {
+      ok: false,
+      message: "This account is disabled. Contact support if you need help.",
+    };
+  }
+
+  return null;
+}
+
 function requireEmailAndPassword(email: string, password: string): AuthFailure | null {
   if (!email.trim() || !password) {
     return {
@@ -173,6 +202,11 @@ export function createAuthOperations(client: SupabaseClient) {
           };
         }
 
+        const disabled = await rejectDisabledAccount(client, session.user.id);
+        if (disabled) {
+          return disabled;
+        }
+
         return { ok: true, data: session };
       } catch (error) {
         return mapAuthFailure(error, [input.password]);
@@ -199,7 +233,17 @@ export function createAuthOperations(client: SupabaseClient) {
           return mapAuthFailure(error);
         }
 
-        return { ok: true, data: toAuthSession(data.session) };
+        const session = toAuthSession(data.session);
+        if (!session) {
+          return { ok: true, data: null };
+        }
+
+        const disabled = await rejectDisabledAccount(client, session.user.id);
+        if (disabled) {
+          return { ok: true, data: null };
+        }
+
+        return { ok: true, data: session };
       } catch (error) {
         return mapAuthFailure(error);
       }

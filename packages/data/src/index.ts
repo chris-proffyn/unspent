@@ -1,4 +1,19 @@
 export {
+  createAdminOperations,
+  validateAdminCatalogueItem,
+  type AdminAccount,
+  type AdminAuditEvent,
+  type AdminCatalogueItem,
+  type AdminCatalogueItemInput,
+  type AdminSystemCounts,
+} from "./admin";
+export { parseCatalogueImportCsv } from "./catalogueImport";
+export {
+  DEFAULT_QUESTIONNAIRE_DEFINITION,
+  parseQuestionnaireDefinition,
+  type QuestionnaireDefinition,
+} from "./questionnaireDefinition";
+export {
   createAuthOperations,
   mapAuthFailure,
   type AuthFailure,
@@ -105,6 +120,8 @@ export {
   QUESTIONNAIRE_HABITS,
   REMINDER_PREFERENCES,
   SPENDING_CONTEXTS,
+  SUBSCRIPTION_CHANGE_PREFERENCES,
+  SUBSCRIPTIONS_HABIT_KEY,
   WEEKLY_AIM_OPTIONS,
   createQuestionnaireOperations,
   emptyQuestionnaireAnswers,
@@ -119,6 +136,7 @@ export {
   type QuestionnaireAnswers,
   type QuestionnaireGoal,
   type QuestionnaireHabit,
+  type QuestionnaireListedItem,
   type QuestionnaireRecord,
   type QuestionnaireStatus,
   type ReminderPreference,

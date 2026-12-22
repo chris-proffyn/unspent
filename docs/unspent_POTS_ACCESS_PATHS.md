@@ -1,6 +1,6 @@
 # Unspent Pots Access Paths
 
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 22 December 2026  
 **Status:** Documents the allowed and denied access paths for the implemented pots domain. Pots and allocations belong to the authenticated user. Client apps must not call Supabase directly.
 
@@ -41,6 +41,7 @@
 | Authenticated owner | Allocate to an archived pot | `allocateToPots` or `moveAllocation` to an archived pot | Refused |
 | Client app | Direct Supabase call from UI | UI importing `@supabase/supabase-js` | Not permitted |
 | Client app | Service-role access | Reading or logging a service-role key | Not permitted |
+| Administrator | Read another user's pots or allocations | Any admin select of `public.pots` or `public.pot_allocations` | Denied; there is no administrator select policy |
 
 ## 5. Enforcement
 
@@ -62,3 +63,4 @@
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 22 December 2026 | Documented the allowed and denied access paths for the implemented pots domain. |
+| 0.2 | 22 December 2026 | Recorded that an administrator cannot read another user's pots or allocations. |

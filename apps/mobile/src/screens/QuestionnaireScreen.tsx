@@ -1,13 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   DataAccessConfigError,
-  HABIT_CHANGE_PREFERENCES,
-  HABIT_FREQUENCIES,
-  QUESTIONNAIRE_GOALS,
-  QUESTIONNAIRE_HABITS,
-  REMINDER_PREFERENCES,
-  SPENDING_CONTEXTS,
-  WEEKLY_AIM_OPTIONS,
+  DEFAULT_QUESTIONNAIRE_DEFINITION,
+  SUBSCRIPTIONS_HABIT_KEY,
   emptyQuestionnaireAnswers,
   formatPenceAsGbp,
   parseGbpToPence,
@@ -15,9 +10,12 @@ import {
   type HabitChangePreference,
   type HabitFrequency,
   type QuestionnaireAnswers,
+  type QuestionnaireDefinition,
   type QuestionnaireHabit,
+  type QuestionnaireListedItem,
   type QuestionnaireRecord,
   type ReminderPreference,
+  type PublishedCatalogueItem,
 } from "@unspent/data";
 import { brandTokens } from "@unspent/ui";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -48,6 +46,30 @@ function toggleLimited(values: string[], key: string, limit: number): string[] {
   return [...values, key];
 }
 
+function toggleValue(values: string[], key: string): string[] {
+  if (values.includes(key)) {
+    return values.filter((item) => item !== key);
+  }
+  return [...values, key];
+}
+
+function toggleListedItem(
+  items: QuestionnaireListedItem[],
+  nextItem: QuestionnaireListedItem,
+): QuestionnaireListedItem[] {
+  if (items.some((item) => item.key === nextItem.key)) {
+    return items.filter((item) => item.key !== nextItem.key);
+  }
+  if (
+    items.some(
+      (item) => item.label.toLowerCase() === nextItem.label.toLowerCase(),
+    )
+  ) {
+    return items;
+  }
+  return [...items, nextItem];
+}
+
 function habitFromKey(
   key: string,
   existing: QuestionnaireHabit | undefined,
@@ -60,6 +82,7 @@ function habitFromKey(
       typicalPricePence: null,
       priceUnknown: false,
       changePreference: null,
+      listedItems: [],
     }
   );
 }
@@ -83,7 +106,14 @@ export function QuestionnaireScreen({
   const [customAim, setCustomAim] = useState("");
   const [priceInputs, setPriceInputs] = useState<Record<string, string>>({});
   const [defaults, setDefaults] = useState<Record<string, DefaultPrice>>({});
+  const [subscriptionItems, setSubscriptionItems] = useState<
+    PublishedCatalogueItem[]
+  >([]);
+  const [customSubscription, setCustomSubscription] = useState("");
   const [confirmSeed, setConfirmSeed] = useState(false);
+  const [definition, setDefinition] = useState<QuestionnaireDefinition>(
+    DEFAULT_QUESTIONNAIRE_DEFINITION,
+  );
 
   const selectedGoalKeys = answers.goals.map((goal) => goal.key);
   const selectedHabitKeys = answers.notSureYet
@@ -96,10 +126,19 @@ export function QuestionnaireScreen({
     async function load() {
       try {
         const dataAccess = createMobileDataAccess();
-        const result = await dataAccess.questionnaire.loadQuestionnaire(userId);
+        const [result, definitionResult] = await Promise.all([
+          dataAccess.questionnaire.loadQuestionnaire(userId),
+          dataAccess.admin.loadQuestionnaireDefinition(userId),
+        ]);
         if (cancelled) {
           return;
         }
+        if (!definitionResult.ok) {
+          setError(definitionResult.message);
+          setLoading(false);
+          return;
+        }
+        setDefinition(definitionResult.data);
         if (!result.ok) {
           setError(result.message);
           setLoading(false);
@@ -143,7 +182,8 @@ export function QuestionnaireScreen({
         for (const habit of answers.habits) {
           if (
             habit.key === "something-else" ||
-            !QUESTIONNAIRE_HABITS.some((item) => item.key === habit.key)
+            habit.key === SUBSCRIPTIONS_HABIT_KEY ||
+            !definition.habits.some((item) => item.key === habit.key)
           ) {
             next[habit.key] = { amountPence: null, estimate: false };
             continue;
@@ -179,6 +219,45 @@ export function QuestionnaireScreen({
       cancelled = true;
     };
   }, [answers, step, userId]);
+
+  useEffect(() => {
+    if (
+      step !== 3 ||
+      !answers.habits.some((habit) => habit.key === SUBSCRIPTIONS_HABIT_KEY)
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+
+    async function loadSubscriptions() {
+      try {
+        const dataAccess = createMobileDataAccess();
+        const listed = await dataAccess.publishedCatalogue.listPublishedItems(
+          userId,
+          SUBSCRIPTIONS_HABIT_KEY,
+        );
+        if (!cancelled) {
+          setSubscriptionItems(listed.ok ? listed.data : []);
+          if (!listed.ok) {
+            setError(listed.message);
+          }
+        }
+      } catch {
+        if (!cancelled) {
+          setSubscriptionItems([]);
+          setError(
+            "Subscriptions could not be loaded. Check your connection and try again.",
+          );
+        }
+      }
+    }
+
+    void loadSubscriptions();
+    return () => {
+      cancelled = true;
+    };
+  }, [answers.habits, step, userId]);
 
   function applyRecord(record: QuestionnaireRecord) {
     setAnswers(record.answers);
@@ -307,6 +386,15 @@ export function QuestionnaireScreen({
     }
     if (step === 3) {
       const nextHabits = answers.habits.map((habit) => {
+        if (habit.key === SUBSCRIPTIONS_HABIT_KEY) {
+          return {
+            ...habit,
+            frequency: null,
+            typicalPricePence: null,
+            priceUnknown: false,
+            listedItems: habit.listedItems ?? [],
+          };
+        }
         const typed = priceInputs[habit.key]?.trim();
         if (habit.priceUnknown) {
           return { ...habit, typicalPricePence: null, priceUnknown: true };
@@ -437,11 +525,8 @@ export function QuestionnaireScreen({
 
       {step === 0 ? (
         <>
-          <Text style={styles.title}>Let's make the little things add up.</Text>
-          <Text style={styles.body}>
-            Tell us a little about you and we'll make Unspent more personal. You
-            can skip anything and change your answers later.
-          </Text>
+          <Text style={styles.title}>{definition.welcomeTitle}</Text>
+          <Text style={styles.body}>{definition.welcomeBody}</Text>
           <PrimaryButton
             disabled={saving}
             label="Let's go"
@@ -464,8 +549,8 @@ export function QuestionnaireScreen({
       {step === 1 ? (
         <>
           <Text style={styles.title}>What would you love to save for?</Text>
-          <Text style={styles.body}>Pick the things that matter to you.</Text>
-          {QUESTIONNAIRE_GOALS.map((goal) => (
+          <Text style={styles.body}>{definition.goalsHelper}</Text>
+          {definition.goals.map((goal) => (
             <CheckRow
               checked={selectedGoalKeys.includes(goal.key)}
               key={goal.key}
@@ -517,10 +602,8 @@ export function QuestionnaireScreen({
           <Text style={styles.title}>
             Which little purchases could add up for you?
           </Text>
-          <Text style={styles.body}>
-            Choose up to three you make regularly and might like to track.
-          </Text>
-          {QUESTIONNAIRE_HABITS.map((habit) => (
+          <Text style={styles.body}>{definition.habitsHelper}</Text>
+          {definition.habits.map((habit) => (
             <CheckRow
               checked={selectedHabitKeys.includes(habit.key)}
               key={habit.key}
@@ -535,7 +618,7 @@ export function QuestionnaireScreen({
                   return;
                 }
                 const current = answers.notSureYet ? [] : selectedHabitKeys;
-                const nextKeys = toggleLimited(current, habit.key, 3);
+                const nextKeys = toggleValue(current, habit.key);
                 setAnswers({
                   ...answers,
                   notSureYet: false,
@@ -562,17 +645,133 @@ export function QuestionnaireScreen({
       {step === 3 ? (
         <>
           <Text style={styles.title}>What's your usual routine?</Text>
-          <Text style={styles.body}>A rough idea is fine.</Text>
+          <Text style={styles.body}>{definition.routineHelper}</Text>
           {answers.habits.map((habit) => {
             const label =
-              QUESTIONNAIRE_HABITS.find((item) => item.key === habit.key)
+              definition.habits.find((item) => item.key === habit.key)
                 ?.label ?? habit.customLabel ?? habit.key;
             const fallback = defaults[habit.key];
+            if (habit.key === SUBSCRIPTIONS_HABIT_KEY) {
+              const listedItems = habit.listedItems ?? [];
+              return (
+                <View key={habit.key} style={styles.card}>
+                  <Text style={styles.cardTitle}>{label}</Text>
+                  <Text style={styles.body}>{definition.subscriptionsPrompt}</Text>
+                  {subscriptionItems.map((item) => (
+                    <CheckRow
+                      checked={listedItems.some(
+                        (listed) => listed.key === item.itemCode,
+                      )}
+                      key={item.itemCode}
+                      label={item.displayName}
+                      onToggle={() => {
+                        setAnswers({
+                          ...answers,
+                          habits: answers.habits.map((entry) =>
+                            entry.key === habit.key
+                              ? {
+                                  ...entry,
+                                  listedItems: toggleListedItem(listedItems, {
+                                    key: item.itemCode,
+                                    label: item.displayName,
+                                    source: "catalogue",
+                                  }),
+                                }
+                              : entry,
+                          ),
+                        });
+                      }}
+                    />
+                  ))}
+                  {listedItems
+                    .filter((item) => item.source === "custom")
+                    .map((item) => (
+                      <CheckRow
+                        checked
+                        key={item.key}
+                        label={item.label}
+                        onToggle={() => {
+                          setAnswers({
+                            ...answers,
+                            habits: answers.habits.map((entry) =>
+                              entry.key === habit.key
+                                ? {
+                                    ...entry,
+                                    listedItems: listedItems.filter(
+                                      (listed) => listed.key !== item.key,
+                                    ),
+                                  }
+                                : entry,
+                            ),
+                          });
+                        }}
+                      />
+                    ))}
+                  <AuthField
+                    label="Add a subscription"
+                    onChangeText={setCustomSubscription}
+                    value={customSubscription}
+                  />
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => {
+                      const name = customSubscription.trim();
+                      if (!name) {
+                        return;
+                      }
+                      setAnswers({
+                        ...answers,
+                        habits: answers.habits.map((entry) =>
+                          entry.key === habit.key
+                            ? {
+                                ...entry,
+                                listedItems: toggleListedItem(listedItems, {
+                                  key: `custom:${name.toLowerCase().replace(/\s+/g, "-")}`,
+                                  label: name,
+                                  source: "custom",
+                                }),
+                              }
+                            : entry,
+                        ),
+                      });
+                      setCustomSubscription("");
+                    }}
+                    style={styles.link}
+                  >
+                    <Text style={styles.linkLabel}>Add this subscription</Text>
+                  </Pressable>
+                  <Text style={styles.body}>What might you like to do?</Text>
+                  {definition.subscriptionChangePreferences.map((preference) => (
+                    <CheckRow
+                      checked={habit.changePreference === preference.key}
+                      key={preference.key}
+                      label={preference.label}
+                      onToggle={() => {
+                        setAnswers({
+                          ...answers,
+                          habits: answers.habits.map((entry) =>
+                            entry.key === habit.key
+                              ? {
+                                  ...entry,
+                                  changePreference:
+                                    entry.changePreference === preference.key
+                                      ? null
+                                      : (preference.key as HabitChangePreference),
+                                }
+                              : entry,
+                          ),
+                        });
+                      }}
+                    />
+                  ))}
+                </View>
+              );
+            }
             return (
               <View key={habit.key} style={styles.card}>
                 <Text style={styles.cardTitle}>{label}</Text>
                 <Text style={styles.body}>How often do you usually buy it?</Text>
-                {HABIT_FREQUENCIES.map((frequency) => (
+                {definition.frequencies.map((frequency) => (
                   <CheckRow
                     checked={habit.frequency === frequency.key}
                     key={frequency.key}
@@ -658,7 +857,7 @@ export function QuestionnaireScreen({
                   }}
                 />
                 <Text style={styles.body}>What might you like to do?</Text>
-                {HABIT_CHANGE_PREFERENCES.map((preference) => (
+                {definition.changePreferences.map((preference) => (
                   <CheckRow
                     checked={habit.changePreference === preference.key}
                     key={preference.key}
@@ -693,10 +892,9 @@ export function QuestionnaireScreen({
             When do these little purchases usually happen?
           </Text>
           <Text style={styles.body}>
-            Help us understand your everyday routine. These answers are stored
-            only.
+            {definition.contextsHelper} These answers are stored only.
           </Text>
-          {SPENDING_CONTEXTS.map((context) => (
+          {definition.contexts.map((context) => (
             <CheckRow
               checked={answers.contexts.includes(context.key)}
               key={context.key}
@@ -717,10 +915,8 @@ export function QuestionnaireScreen({
       {step === 5 ? (
         <>
           <Text style={styles.title}>What would feel like a good week?</Text>
-          <Text style={styles.body}>
-            Set a savings aim if you like. Every little bit counts.
-          </Text>
-          {WEEKLY_AIM_OPTIONS.map((option) => (
+          <Text style={styles.body}>{definition.weeklyAimHelper}</Text>
+          {definition.weeklyAimOptions.map((option) => (
             <CheckRow
               checked={
                 option.key === "none"
@@ -728,7 +924,7 @@ export function QuestionnaireScreen({
                   : option.amountPence !== null
                     ? answers.weeklyAim.amountPence === option.amountPence
                     : answers.weeklyAim.state === "set" &&
-                      !WEEKLY_AIM_OPTIONS.some(
+                      !definition.weeklyAimOptions.some(
                         (item) =>
                           item.amountPence === answers.weeklyAim.amountPence,
                       )
@@ -786,7 +982,7 @@ export function QuestionnaireScreen({
             We'll work around you. A reminder preference is not notification
             permission.
           </Text>
-          {REMINDER_PREFERENCES.map((preference) => (
+          {definition.reminderPreferences.map((preference) => (
             <CheckRow
               checked={answers.reminderPreference === preference.key}
               key={preference.key}
@@ -818,7 +1014,7 @@ export function QuestionnaireScreen({
               ? answers.goals
                   .map(
                     (goal) =>
-                      QUESTIONNAIRE_GOALS.find((item) => item.key === goal.key)
+                      definition.goals.find((item) => item.key === goal.key)
                         ?.label ?? goal.key,
                   )
                   .join(", ")
@@ -830,14 +1026,23 @@ export function QuestionnaireScreen({
               ? "Not sure yet"
               : answers.habits.length
                 ? answers.habits
-                    .map(
-                      (habit) =>
+                    .map((habit) => {
+                      const habitLabel =
                         habit.customLabel ||
-                        QUESTIONNAIRE_HABITS.find(
+                        definition.habits.find(
                           (item) => item.key === habit.key,
                         )?.label ||
-                        habit.key,
-                    )
+                        habit.key;
+                      if (
+                        habit.key === SUBSCRIPTIONS_HABIT_KEY &&
+                        habit.listedItems.length
+                      ) {
+                        return `${habitLabel}: ${habit.listedItems
+                          .map((item) => item.label)
+                          .join(", ")}`;
+                      }
+                      return habitLabel;
+                    })
                     .join(", ")
                 : "None chosen"}
           </Text>

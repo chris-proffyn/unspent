@@ -17,7 +17,8 @@ export type HabitChangePreference =
   | "skip_sometimes"
   | "lower_cost_alternative"
   | "buy_less_often"
-  | "just_keep_track";
+  | "just_keep_track"
+  | "reduce_overall_spend";
 export type ReminderPreference =
   | "daily_nudge"
   | "chosen_routines"
@@ -32,6 +33,12 @@ export type QuestionnaireGoal = {
   targetDate: string | null;
 };
 
+export type QuestionnaireListedItem = {
+  key: string;
+  label: string;
+  source: "catalogue" | "custom";
+};
+
 export type QuestionnaireHabit = {
   key: string;
   customLabel: string | null;
@@ -39,6 +46,7 @@ export type QuestionnaireHabit = {
   typicalPricePence: number | null;
   priceUnknown: boolean;
   changePreference: HabitChangePreference | null;
+  listedItems: QuestionnaireListedItem[];
 };
 
 export type QuestionnaireAnswers = {
@@ -102,6 +110,16 @@ export const HABIT_CHANGE_PREFERENCES: {
   { key: "buy_less_often", label: "Buy it less often" },
   { key: "just_keep_track", label: "Just keep track for now" },
 ];
+
+export const SUBSCRIPTION_CHANGE_PREFERENCES: {
+  key: HabitChangePreference;
+  label: string;
+}[] = [
+  { key: "reduce_overall_spend", label: "Reduce overall subscription spend" },
+  { key: "just_keep_track", label: "Just keep track for now" },
+];
+
+export const SUBSCRIPTIONS_HABIT_KEY = "subscriptions";
 
 export const SPENDING_CONTEXTS = [
   { key: "way-to-work-or-study", label: "On my way to work or study" },
@@ -179,6 +197,47 @@ function asPence(value: unknown): number | null {
     : null;
 }
 
+function listedItemKey(label: string, source: "catalogue" | "custom"): string {
+  return `${source}:${label.trim().toLowerCase().replace(/\s+/g, "-")}`;
+}
+
+function normaliseListedItems(value: unknown): QuestionnaireListedItem[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  const items: QuestionnaireListedItem[] = [];
+  for (const entry of value) {
+    if (!entry || typeof entry !== "object") {
+      continue;
+    }
+    const item = entry as Record<string, unknown>;
+    const label = asString(item.label);
+    const source = item.source === "custom" ? "custom" : "catalogue";
+    const key = asString(item.key) ?? (label ? listedItemKey(label, source) : null);
+    if (!label || !key) {
+      continue;
+    }
+    if (
+      items.some(
+        (existing) =>
+          existing.key === key ||
+          existing.label.toLowerCase() === label.toLowerCase(),
+      )
+    ) {
+      continue;
+    }
+    items.push({ key, label, source });
+  }
+  return items;
+}
+
+function allowedChangePreferences(habitKey: string) {
+  return habitKey === SUBSCRIPTIONS_HABIT_KEY
+    ? SUBSCRIPTION_CHANGE_PREFERENCES
+    : HABIT_CHANGE_PREFERENCES;
+}
+
 function asBoolean(value: unknown): boolean {
   return value === true;
 }
@@ -227,25 +286,31 @@ export function normaliseQuestionnaireAnswers(
             const frequency = asString(habit.frequency);
             const changePreference = asString(habit.changePreference);
             const priceUnknown = asBoolean(habit.priceUnknown);
+            const isSubscriptions = key === SUBSCRIPTIONS_HABIT_KEY;
             return {
               key,
               customLabel: asString(habit.customLabel),
-              frequency: HABIT_FREQUENCIES.some((item) => item.key === frequency)
-                ? (frequency as HabitFrequency)
-                : null,
-              typicalPricePence: priceUnknown
-                ? null
-                : asPence(habit.typicalPricePence),
-              priceUnknown,
-              changePreference: HABIT_CHANGE_PREFERENCES.some(
+              frequency:
+                !isSubscriptions &&
+                HABIT_FREQUENCIES.some((item) => item.key === frequency)
+                  ? (frequency as HabitFrequency)
+                  : null,
+              typicalPricePence:
+                isSubscriptions || priceUnknown
+                  ? null
+                  : asPence(habit.typicalPricePence),
+              priceUnknown: isSubscriptions ? false : priceUnknown,
+              changePreference: allowedChangePreferences(key).some(
                 (item) => item.key === changePreference,
               )
                 ? (changePreference as HabitChangePreference)
                 : null,
+              listedItems: isSubscriptions
+                ? normaliseListedItems(habit.listedItems)
+                : [],
             } satisfies QuestionnaireHabit;
           })
           .filter((item): item is QuestionnaireHabit => item !== null)
-          .slice(0, 3)
       : [];
 
   const contexts = Array.isArray(source.contexts)
@@ -291,9 +356,6 @@ export function validateQuestionnaireAnswers(
 
   if (normalised.goals.length > 3) {
     return { ok: false, message: "Choose up to three goals." };
-  }
-  if (normalised.habits.length > 3) {
-    return { ok: false, message: "Choose up to three habits." };
   }
   if (
     normalised.weeklyAim.state === "set" &&

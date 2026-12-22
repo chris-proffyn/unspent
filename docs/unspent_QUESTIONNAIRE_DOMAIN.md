@@ -1,8 +1,8 @@
 # Unspent Questionnaire Domain
 
-**Version:** 0.5  
+**Version:** 0.7  
 **Date:** 22 December 2026  
-**Status:** Approved by the product owner on 22 December 2026. The section 6 implementation details are accepted. Questionnaire coding is authorised. Confirmed questionnaire decisions are recorded. On 22 December 2026 the owner kept partial saving deferred for V1. After confirmation, starting favourites may be created when the questionnaire is implemented. Starting pots and recurring opportunities may be created only after those domains are implemented. Q4 spending-context answers are stored only and are not used to personalise V1 screens.
+**Status:** Approved by the product owner on 22 December 2026. The section 6 implementation details are accepted. Questionnaire coding is authorised. Confirmed questionnaire decisions are recorded. On 22 December 2026 the owner kept partial saving deferred for V1. After confirmation, starting favourites may be created when the questionnaire is implemented. Starting pots and recurring opportunities may be created only after those domains are implemented. Q4 spending-context answers are stored only and are not used to personalise V1 screens. On 22 December 2026 the owner removed the Q2 habit-selection cap. Q1 goals stay capped at three. On 22 December 2026 the owner decided that Q3 subscriptions are listed from the catalogue, with custom names allowed, and that the subscription saving choices are reduce overall subscription spend or just keep track for now.
 
 ## 1. Purpose
 
@@ -55,7 +55,7 @@ Read with:
 | Source | Constraint |
 |---|---|
 | Questionnaire decision 1 | The questionnaire appears on first launch, and on later app launches, until the user answers the questions or dismisses the questionnaire. |
-| Questionnaire decision 2 | Start with a maximum of 3 habits and goals. Suggestions come from the approved catalogue. |
+| Questionnaire decision 2 | Start with a maximum of 3 goals. Q2 habits have no selection cap. Suggestions come from the approved catalogue. |
 | Questionnaire decision 3 | Frequency, category taxonomy, launch currency, target amounts and reminder preferences are approved as written. Launch currency is GBP. |
 | Questionnaire decision 4 | After the user confirms, questionnaire answers may create starting favourites, pots and recurring opportunities. Nothing is created without that confirmation. |
 | Questionnaire decision 5 | Motivational preferences and later profile completion are later work, not part of the current questionnaire scope. |
@@ -80,11 +80,12 @@ These behaviours follow confirmed requirements and questionnaire decisions. Prop
 ### 5.2 Questions
 
 1. The questionnaire uses the approved welcome screen and questions Q1 to Q6 in [unspent_USER_PROFILE_QUESTIONNAIRE.md](unspent_USER_PROFILE_QUESTIONNAIRE.md).
-2. The user can select up to three goals and up to three habits.
+2. The user can select up to three goals. Q2 habits have no selection cap.
 3. Habit suggestions come from the approved catalogue categories.
 4. Frequency bands, GBP weekly-aim options and reminder preferences are the approved lists.
 5. A typical price may be shown as a catalogue default or estimate. The user can confirm, adjust, enter a price, or choose not sure. An unavailable price is not presented as accurate.
 6. The questionnaire does not ask for income, bank balance, account numbers, debt, employment details, home address, health information, precise location or transaction history.
+7. If Subscriptions is selected, Q3 asks which subscriptions the user has. The user can choose published catalogue subscription items and add their own names. The subscriptions card does not ask purchase frequency or a typical purchase price. Optional subscription saving choices are reduce overall subscription spend, or just keep track for now.
 
 ### 5.3 Saving and later change
 
@@ -170,3 +171,5 @@ This specification is approved. The section 6 implementation details are accepte
 | 0.3 | 22 December 2026 | Recorded that Q4 spending-context answers are stored only and are not used to personalise V1 screens. Questionnaire coding is not authorised. |
 | 0.4 | 22 December 2026 | Recorded owner approval of the questionnaire domain specification and acceptance of the section 6 implementation details. Questionnaire coding is not authorised. |
 | 0.5 | 22 December 2026 | Recorded owner authorisation to begin questionnaire coding. |
+| 0.6 | 22 December 2026 | Recorded the owner decision to remove the Q2 habit-selection cap. Q1 goals stay capped at three. |
+| 0.7 | 22 December 2026 | Recorded the owner decision that Q3 subscriptions are listed from the catalogue, with custom names allowed. Subscription saving choices are reduce overall subscription spend or just keep track for now. |

@@ -1,8 +1,8 @@
 # Unspent Questionnaire Implementation Tasks
 
-**Version:** 0.5  
+**Version:** 0.7  
 **Date:** 22 December 2026  
-**Status:** Plan for the approved questionnaire domain. The section 6 implementation details are accepted. Coding is authorised. On 22 December 2026 the owner kept partial saving deferred for V1. Starting favourites may be created when the questionnaire is implemented. Starting pots and recurring opportunities wait until those domains are implemented. Execute one task at a time after approval and coding authorisation.
+**Status:** Plan for the approved questionnaire domain. The section 6 implementation details are accepted. Coding is authorised. On 22 December 2026 the owner kept partial saving deferred for V1. Starting favourites may be created when the questionnaire is implemented. Starting pots and recurring opportunities wait until those domains are implemented. On 22 December 2026 the owner removed the Q2 habit-selection cap. Q1 goals stay capped at three. On 22 December 2026 the owner decided that Q3 subscriptions are listed from the catalogue, with custom names allowed. Execute one task at a time after approval and coding authorisation.
 
 ## 1. Sources
 
@@ -97,6 +97,8 @@ Questionnaire coding was authorised on 22 December 2026. The implementation is i
 - Data tests covered unanswered states, confirmation-gated seeding and unauthenticated rejection. Full workspace typecheck, lint and web build passed.
 - Development migrations `create_questionnaire_responses` and `questionnaire_responses_rls` are applied. RLS is enabled.
 - Expo web checks on 22 December 2026: the questionnaire appeared after first sign-in. Unanswered questions could be skipped. Completing the questionnaire and confirming starting favourites created a snacks favourite. No recorded event was created. Catalogue browsing still worked.
+- On 22 December 2026 the Q2 habit-selection cap was removed. Data tests keep the three-goal cap and accept more than three habits. Workspace typecheck, lint and web build passed.
+- On 22 December 2026 the Q3 subscriptions card was changed to list published catalogue subscription items and custom names. Purchase frequency and typical purchase price are not asked for subscriptions.
 
 ## 6. Spec verification
 
@@ -120,3 +122,6 @@ Execute one task or sub-task at a time after approval. Do not start section 3 wh
 |---|---|---|
 | 0.1 | 22 December 2026 | Draft questionnaire implementation tasks created for review. Coding is not authorised. |
 | 0.2 | 22 December 2026 | Recorded that partial saving stays deferred for V1, and that starting pots and recurring opportunities wait until those domains are implemented. Coding is not authorised. |
+| 0.5 | 22 December 2026 | Recorded completed questionnaire implementation and verification. |
+| 0.6 | 22 December 2026 | Recorded the owner decision to remove the Q2 habit-selection cap. Q1 goals stay capped at three. |
+| 0.7 | 22 December 2026 | Recorded the owner decision that Q3 subscriptions are listed from the catalogue, with custom names allowed. |
