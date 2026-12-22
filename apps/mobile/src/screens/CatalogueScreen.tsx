@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
 import {
   CATALOGUE_CATEGORIES,
+  CATALOGUE_SEARCH_EMPTY_QUERY_MESSAGE,
+  CATALOGUE_SEARCH_NO_MATCHES_MESSAGE,
   DataAccessConfigError,
   catalogueItemKey,
+  catalogueSearchQueryReady,
   parseGbpToPence,
+  type CatalogueSearchResult,
   type CustomItem,
   type PublishedCatalogueItem,
 } from "@unspent/data";
@@ -45,6 +49,13 @@ export function CatalogueScreen({
   const [loading, setLoading] = useState(false);
   const [customLabel, setCustomLabel] = useState("");
   const [customPrice, setCustomPrice] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchCleared, setSearchCleared] = useState(false);
+  const [searchResults, setSearchResults] = useState<CatalogueSearchResult[]>(
+    [],
+  );
+  const [searching, setSearching] = useState(false);
+  const searchReady = catalogueSearchQueryReady(searchQuery);
 
   useEffect(() => {
     let cancelled = false;
@@ -77,6 +88,56 @@ export function CatalogueScreen({
       cancelled = true;
     };
   }, [userId]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function runSearch() {
+      if (!catalogueSearchQueryReady(searchQuery)) {
+        setSearchResults([]);
+        setSearching(false);
+        return;
+      }
+
+      setSearching(true);
+      setError(null);
+
+      try {
+        const dataAccess = createMobileDataAccess();
+        const result = await dataAccess.catalogueSearch.searchCatalogue(
+          userId,
+          searchQuery,
+        );
+        if (cancelled) {
+          return;
+        }
+        if (!result.ok) {
+          setSearchResults([]);
+          setError(result.message);
+          return;
+        }
+        setSearchResults(result.data);
+      } catch (caught) {
+        if (!cancelled) {
+          setSearchResults([]);
+          setError(
+            caught instanceof DataAccessConfigError
+              ? caught.message
+              : "The catalogue could not be loaded. Check your connection and try again.",
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setSearching(false);
+        }
+      }
+    }
+
+    void runSearch();
+    return () => {
+      cancelled = true;
+    };
+  }, [searchQuery, userId]);
 
   async function openCategory(nextCategoryKey: string) {
     setCategoryKey(nextCategoryKey);
@@ -162,12 +223,52 @@ export function CatalogueScreen({
         unspent amount.
       </Text>
       <PrimaryButton label="Favourites" onPress={onOpenFavourites} />
+      <AuthField
+        autoCapitalize="none"
+        label="Search"
+        onChangeText={(value) => {
+          setSearchQuery(value);
+          if (value.trim()) {
+            setSearchCleared(false);
+          } else {
+            setSearchCleared(true);
+          }
+        }}
+        value={searchQuery}
+      />
+      {searchCleared && !searchQuery ? (
+        <Text style={styles.body}>{CATALOGUE_SEARCH_EMPTY_QUERY_MESSAGE}</Text>
+      ) : null}
       {error ? (
         <Text accessibilityLiveRegion="polite" style={styles.body}>
           {error}
         </Text>
       ) : null}
-      {!categoryKey
+      {searching ? <Text style={styles.body}>Searching catalogue…</Text> : null}
+      {searchReady && !searching && searchResults.length === 0 && !error ? (
+        <Text style={styles.body}>{CATALOGUE_SEARCH_NO_MATCHES_MESSAGE}</Text>
+      ) : null}
+      {searchReady
+        ? searchResults.map((item) => (
+            <Pressable
+              accessibilityRole="button"
+              key={item.itemKey}
+              onPress={() => {
+                onOpenItem({
+                  itemKey: item.itemKey,
+                  label: item.label,
+                  categoryKey: item.categoryKey,
+                  itemCode: item.itemCode,
+                });
+              }}
+              style={styles.row}
+            >
+              <CategoryIcon categoryKey={item.categoryKey} label={item.label} />
+              <Text style={styles.rowLabel}>{item.label}</Text>
+            </Pressable>
+          ))
+        : null}
+      {!searchReady && !categoryKey
         ? CATALOGUE_CATEGORIES.map((category) => (
             <Pressable
               accessibilityRole="button"
@@ -182,7 +283,7 @@ export function CatalogueScreen({
             </Pressable>
           ))
         : null}
-      {categoryKey ? (
+      {!searchReady && categoryKey ? (
         <Pressable
           accessibilityRole="button"
           onPress={() => {
@@ -195,48 +296,59 @@ export function CatalogueScreen({
           <Text style={styles.linkLabel}>Back to categories</Text>
         </Pressable>
       ) : null}
-      {loading ? <Text style={styles.body}>Loading catalogue items…</Text> : null}
-      {items.map((item) => (
-        <Pressable
-          accessibilityRole="button"
-          key={item.itemCode}
-          onPress={() => {
-            onOpenItem({
-              itemKey: catalogueItemKey(item.itemCode),
-              label: item.displayName,
-              categoryKey: item.categoryKey,
-              itemCode: item.itemCode,
-            });
-          }}
-          style={styles.row}
-        >
-          <CategoryIcon categoryKey={item.categoryKey} label={item.displayName} />
-          <Text style={styles.rowLabel}>{item.displayName}</Text>
-        </Pressable>
-      ))}
-      <Text style={styles.sectionTitle}>Your items</Text>
-      {customItems.length === 0 ? (
-        <Text style={styles.body}>You have not added a custom item yet.</Text>
-      ) : (
-        customItems.map((item) => (
-          <Pressable
-            accessibilityRole="button"
-            key={item.id}
-            onPress={() => {
-              onOpenItem({
-                itemKey: `custom:${item.id}`,
-                label: item.label,
-                categoryKey: "custom",
-                itemCode: null,
-              });
-            }}
-            style={styles.row}
-          >
-            <CategoryIcon categoryKey="custom" label={item.label} />
-            <Text style={styles.rowLabel}>{item.label}</Text>
-          </Pressable>
-        ))
-      )}
+      {!searchReady && loading ? (
+        <Text style={styles.body}>Loading catalogue items…</Text>
+      ) : null}
+      {!searchReady
+        ? items.map((item) => (
+            <Pressable
+              accessibilityRole="button"
+              key={item.itemCode}
+              onPress={() => {
+                onOpenItem({
+                  itemKey: catalogueItemKey(item.itemCode),
+                  label: item.displayName,
+                  categoryKey: item.categoryKey,
+                  itemCode: item.itemCode,
+                });
+              }}
+              style={styles.row}
+            >
+              <CategoryIcon
+                categoryKey={item.categoryKey}
+                label={item.displayName}
+              />
+              <Text style={styles.rowLabel}>{item.displayName}</Text>
+            </Pressable>
+          ))
+        : null}
+      {!searchReady ? (
+        <>
+          <Text style={styles.sectionTitle}>Your items</Text>
+          {customItems.length === 0 ? (
+            <Text style={styles.body}>You have not added a custom item yet.</Text>
+          ) : (
+            customItems.map((item) => (
+              <Pressable
+                accessibilityRole="button"
+                key={item.id}
+                onPress={() => {
+                  onOpenItem({
+                    itemKey: `custom:${item.id}`,
+                    label: item.label,
+                    categoryKey: "custom",
+                    itemCode: null,
+                  });
+                }}
+                style={styles.row}
+              >
+                <CategoryIcon categoryKey="custom" label={item.label} />
+                <Text style={styles.rowLabel}>{item.label}</Text>
+              </Pressable>
+            ))
+          )}
+        </>
+      ) : null}
       <Text style={styles.sectionTitle}>Add a custom item</Text>
       <AuthField
         label="Item name"

@@ -274,6 +274,36 @@ export function createPublishedCatalogueOperations(client: SupabaseClient) {
       }
     },
 
+    async listAllPublishedItems(
+      userId: string,
+    ): Promise<AuthResult<PublishedCatalogueItem[]>> {
+      const signedIn = requireSignedIn(userId);
+      if (!signedIn.ok) {
+        return signedIn;
+      }
+
+      try {
+        const result = await client
+          .from("catalogue_items")
+          .select(CATALOGUE_ITEM_COLUMNS)
+          .eq("status", "published")
+          .order("display_name", { ascending: true });
+
+        if (result.error) {
+          return mapCatalogueFailure(result.error, "load");
+        }
+
+        return {
+          ok: true,
+          data: (result.data ?? []).map((row) =>
+            toPublishedItem(row as CatalogueItemRow),
+          ),
+        };
+      } catch (error) {
+        return mapCatalogueFailure(error, "load");
+      }
+    },
+
     async getPublishedItem(
       userId: string,
       itemCode: string,

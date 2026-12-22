@@ -87,6 +87,18 @@ export {
   type PublishedCatalogueItem,
 } from "./publishedCatalogue";
 export {
+  CATALOGUE_SEARCH_EMPTY_QUERY_MESSAGE,
+  CATALOGUE_SEARCH_MIN_LENGTH,
+  CATALOGUE_SEARCH_NO_MATCHES_MESSAGE,
+  catalogueSearchQueryReady,
+  createCatalogueSearchOperations,
+  customItemMatchesSearch,
+  normaliseCatalogueSearchText,
+  publishedItemMatchesSearch,
+  searchCatalogueItems,
+  type CatalogueSearchResult,
+} from "./catalogueSearch";
+export {
   HABIT_CHANGE_PREFERENCES,
   HABIT_FREQUENCIES,
   QUESTIONNAIRE_GOALS,

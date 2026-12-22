@@ -1,13 +1,14 @@
 # Unspent Catalogue Access Paths
 
-**Version:** 0.3  
+**Version:** 0.4  
 **Date:** 22 December 2026  
-**Status:** Documents the allowed and denied access paths for the implemented Unspent-owned catalogue. Signed-in users may read the published catalogue. Client apps must not write shared catalogue data.
+**Status:** Documents the allowed and denied access paths for the implemented Unspent-owned catalogue. Signed-in users may read the published catalogue, including for search. Client apps must not write shared catalogue data.
 
 ## 1. Sources
 
 - [unspent_CATALOGUE_DOMAIN.md](unspent_CATALOGUE_DOMAIN.md) sections 5.3, 5.4 and 8
-- [unspent_PRODUCT_REQUIREMENTS.md](unspent_PRODUCT_REQUIREMENTS.md) `US-F12`, `US-F13`, `US-F14`, `US-N05`
+- [unspent_PRODUCT_REQUIREMENTS.md](unspent_PRODUCT_REQUIREMENTS.md) `US-F12`, `US-F13`, `US-F14`, `US-F15`, `US-N05`
+- [unspent_CATALOGUE_SEARCH_ACCESS_PATHS.md](unspent_CATALOGUE_SEARCH_ACCESS_PATHS.md)
 - `supabase/migrations/20261222180000_create_catalogue_tables.sql`
 - `supabase/migrations/20261222180100_catalogue_rls.sql`
 - `supabase/migrations/20261222190000_create_published_catalogue.sql`
@@ -34,6 +35,8 @@
 | Authenticated user | Read published catalogue items | `select` on `public.catalogue_items` where `status = 'published'` | Rows returned |
 | Data-access layer | Catalogue operations | `packages/data` catalogue helpers using the public client | Success or a clear failure |
 | Data-access layer | Published catalogue reads | `packages/data` published catalogue helpers using the public client | Catalogue items or a clear failure |
+| Authenticated user | Search published catalogue items | `select` on `public.catalogue_items` where `status = 'published'`, through `packages/data` catalogue search | Matching published items returned |
+| Data-access layer | Catalogue search | `packages/data` catalogue search helpers using the public client | Matching items or a clear failure |
 
 ## 4. Denied paths
 
@@ -63,6 +66,7 @@
 - Mocked data-access tests cover signed-out rejection and owner catalogue operations.
 - Live checks on 22 December 2026: signed-out `select` and `insert` were denied; an authenticated owner could create and read their own favourite, price override and custom item; another authenticated user could not read those rows or insert as the owner. Temporary test users were removed afterwards.
 - Live checks on 22 December 2026 after the Unspent catalogue migration: `public.catalogue_items` contains 185 published items across 9 categories, including KitKat 4 Finger. RLS is enabled. `anon` cannot select. `authenticated` can select and cannot insert. A signed-in user could browse snacks and travel items, see street prices and comparisons, and save a favourite. The temporary test user was removed afterwards.
+- Live catalogue search checks on 22 December 2026 are recorded in [unspent_CATALOGUE_SEARCH_ACCESS_PATHS.md](unspent_CATALOGUE_SEARCH_ACCESS_PATHS.md).
 
 ## 7. Change history
 
@@ -71,3 +75,4 @@
 | 0.1 | 22 December 2026 | Documented the allowed and denied access paths for the implemented source-led catalogue. |
 | 0.2 | 22 December 2026 | Recorded that these access paths describe the current implementation. The catalogue direction changed to an Unspent-owned catalogue. Migration is not authorised. |
 | 0.3 | 22 December 2026 | Recorded the published Unspent catalogue access paths: signed-in read, no client writes to shared catalogue data, and no Open Prices fetch in the user journey. |
+| 0.4 | 22 December 2026 | Recorded signed-in published catalogue reads used by catalogue search. |

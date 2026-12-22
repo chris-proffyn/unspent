@@ -1,6 +1,6 @@
 # Unspent: Pricing Catalogue Functional Specification
 
-**Version:** 0.4  
+**Version:** 0.5  
 **Date:** 22 December 2026  
 **Status:** Approved by the product owner on 22 December 2026, with the review decisions in section 1.3. Catalogue coding was authorised on 22 December 2026. The first Unspent-owned catalogue implementation is in place.  
 **Scope:** V1 pricing catalogue, product discovery, price comparisons and external-data enrichment  
@@ -52,7 +52,7 @@ On 22 December 2026 the product owner confirmed:
 - A recorded event keeps the richer snapshot: comparison inputs, item identity, quantity, currency, calculation method, provenance, confirmed amount and event date.
 - Do not record a multipack saving unless the user confirms a comparable quantity. Do not count the same benefit both when buying a pack and when using its contents.
 
-Live catalogue search remains a later task. Catalogue coding was authorised on 22 December 2026.
+Live catalogue search was later specified, authorised and implemented against the Unspent catalogue. Alias matching waits until alias values are supplied. Catalogue coding was authorised on 22 December 2026.
 
 ## 2. Catalogue ownership and external sources
 
@@ -452,3 +452,4 @@ The proposed functional direction can be incorporated into the documentation now
 | 0.2 | 22 December 2026 | Section 12 documentation amendments were applied to the product requirements, catalogue domain documents and project status tracker. The specification remains draft. Detailed workflows remain proposed. Implementation is not authorised. |
 | 0.3 | 22 December 2026 | Product owner approved the specification with the section 1.3 review decisions. Catalogue coding is not authorised. |
 | 0.4 | 22 December 2026 | Recorded owner authorisation to begin catalogue coding and the first Unspent-owned catalogue implementation. |
+| 0.5 | 22 December 2026 | Recorded that live catalogue search is implemented against the Unspent catalogue. Alias matching remains deferred. |

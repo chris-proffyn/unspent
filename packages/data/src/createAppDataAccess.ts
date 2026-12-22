@@ -1,5 +1,6 @@
 import { createAuthOperations } from "./auth";
 import { createCatalogueOperations } from "./catalogue";
+import { createCatalogueSearchOperations } from "./catalogueSearch";
 import { readCatalogueSourcePublicConfig } from "./catalogueSourceConfig";
 import { createCatalogueSourceOperations } from "./catalogueSources";
 import { createDashboardOperations } from "./dashboard";
@@ -29,6 +30,7 @@ export function createAppDataAccess(
     workspace: createWorkspaceOperations(client),
     catalogue: createCatalogueOperations(client),
     publishedCatalogue: createPublishedCatalogueOperations(client),
+    catalogueSearch: createCatalogueSearchOperations(client),
     recording: createRecordingOperations(client),
     pots: createPotOperations(client),
     dashboard: createDashboardOperations(client),
