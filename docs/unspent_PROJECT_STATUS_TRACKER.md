@@ -1,6 +1,6 @@
 # Unspent Project Status Tracker
 
-**Version:** 0.2  
+**Version:** 0.3  
 **Date:** 22 December 2026  
 **Status:** Live project tracker. Repository scaffolding is in place. Product requirements remain a draft pending owner review. Feature development is still blocked.
 
@@ -15,7 +15,7 @@ Read alongside [unspent_PRODUCT_DESCRIPTION.md](unspent_PRODUCT_DESCRIPTION.md),
 | Phase | Product discovery and requirements definition / project bootstrap |
 | Current focus | Review and approve V1 product requirements; resolve key scope and feasibility dependencies. |
 | Project documents | Product description, brand guidelines, draft product requirements, proposed user-profile questionnaire and this live status tracker are available in `docs/`. |
-| Repository setup | Canonical RSD structure is present. Owner-authorised scaffolding uses npm workspaces, Expo for iOS/Android, Next.js for web, shared `ui`/`data`/`utils` packages, Jest, lint, typecheck and a GitHub Actions workflow. Local quality checks passed. External Supabase and Netlify environments are not provisioned. |
+| Repository setup | Canonical RSD structure is present and pushed to `https://github.com/chris-proffyn/unspent`. Owner-authorised scaffolding uses npm workspaces, Expo for iOS/Android, Next.js for web, shared `ui`/`data`/`utils` packages, Jest, lint, typecheck and GitHub Actions. Local quality checks and remote CI run `51097282878` passed. External Supabase and Netlify environments are not provisioned. |
 | Feature development | **Blocked pending approval of the product requirements baseline and scope-specific decisions.** |
 | Payment integration | **Blocked pending payment feasibility and authorisation/safety discovery.** Intra-bank transfers remain a required V1 differentiator. |
 | Permitted work | Documentation, product clarification, feasibility research and remaining authorised bootstrap/environment setup only. |
@@ -69,7 +69,7 @@ For full decision detail, use the decision register in the product requirements 
 - [x] Proposed `unspent_USER_PROFILE_QUESTIONNAIRE.md` is present for review. It is not an approved V1 requirement.
 - [x] Confirm latest standalone project documents are placed in the repository's `docs/` directory.
 - [x] Verify root agent rules and canonical RSD directory structure in actual repository, including `apps/`, `packages/`, `supabase/` as applicable to authorised bootstrap.
-- [ ] Verify repository state, version control, development tooling, environments and CI setup before marking bootstrap complete. Local tooling and the CI workflow are in place; GitHub Actions has not yet been confirmed on the remote, and Supabase/Netlify environments are not provisioned.
+- [ ] Verify repository state, version control, development tooling, environments and CI setup before marking bootstrap complete. Local tooling, GitHub version control and remote CI are verified. Supabase/Netlify environments are not provisioned.
 - [ ] Review, refine and approve the V1 product requirements; resolve or explicitly defer each relevant decision.
 - [ ] Confirm brand personality and finalise brand assets in time for approved implementation/UI work.
 - [ ] Author relevant feature/domain specifications and obtain approval before development of each capability.
@@ -98,7 +98,7 @@ This is a high-level, capability-based work breakdown; it is not an implementati
 
 - [ ] Confirm whether project bootstrap is complete or authorise completion under the RSD bootstrap guide. Scaffolding is in place; environments remain outstanding.
 - [x] Set up/verify the RSD shared web/mobile, UI, data and utility structure and approved backend tooling. Shared packages and app shells exist; live Supabase projects are not provisioned.
-- [ ] Verify development/testing environments, version control and CI gates. Local lint, Jest, typecheck and web build passed. Remote CI and hosted environments are not yet verified.
+- [ ] Verify development/testing environments, version control and CI gates. Local lint, Jest, typecheck and web build passed. Remote CI passed on `main`. Hosted environments are not yet provisioned.
 - [ ] Define approved shared brand-token mapping, accessibility approach and reusable interface components.
 - [ ] Specify and approve authentication, permissions and account lifecycle (US-F01–02).
 - [ ] Implement and verify the authorised foundational capabilities.
@@ -159,7 +159,7 @@ This is a high-level, capability-based work breakdown; it is not an implementati
 | US-R03 | Transaction costs, bank/provider coverage and Plus economics are unverified. | Open | Assess commercial/operational feasibility against £1.99/month model. |
 | US-R04 | Public pricing/item sources may be incomplete for local or non-food categories; usage/rights need validation. | Open | Catalogue/pricing source discovery and fallback design. |
 | US-R05 | Recording, allocation, transfer eligibility and real transfer state could be confused or double-counted without domain rules. | Open | Approve exact monetary semantics and ledger/state models; test consistency. |
-| US-R06 | External environments are not provisioned, and remote CI has not yet been confirmed. Local scaffolding and quality checks are in place. | Open | Provision development Supabase/Netlify when authorised; confirm GitHub Actions on the remote. |
+| US-R06 | External Supabase and Netlify environments are not provisioned. Local scaffolding, GitHub remote and CI are in place. | Open | Provision development Supabase/Netlify when authorised. |
 | US-R07 | Brand concept/palette approved, but final logo assets, font and personality not yet finalised. | Open | Confirm brand decisions and approve production artwork. |
 | US-R08 | Privacy, security, payment/regulatory and production readiness obligations are not yet verified. | Blocking live payments | Complete dedicated discovery and appropriate review; document decisions. |
 
@@ -167,9 +167,8 @@ This is a high-level, capability-based work breakdown; it is not an implementati
 
 1. Review the draft product requirements with the product owner and resolve immediate V1 decisions.
 2. Begin explicitly authorised payment feasibility discovery early, because intra-bank transfers are the V1 USP and affect the commercial model.
-3. Confirm GitHub Actions on the remote after the initial push.
-4. Provision development Supabase and Netlify environments only when authorised.
-5. Create and approve the first required domain specification, summary, implementation tasks and test plan only when the project state permits it.
+3. Provision development Supabase and Netlify environments only when authorised.
+4. Create and approve the first required domain specification, summary, implementation tasks and test plan only when the project state permits it.
 
 ## 7. Update protocol
 
@@ -183,3 +182,4 @@ A task is not complete until its required approval, implementation and test/veri
 |---|---|---|
 | 0.1 | 22 December 2026 | Initial tracker created. Recorded confirmed documentation progress and reported archive extraction; identified remaining approval/feasibility gates and proposed capability sequence. No coding, provider feasibility or bootstrap verification claimed. |
 | 0.2 | 22 December 2026 | Recorded authorised repository scaffolding: canonical structure, Expo/Next.js app shells, shared packages, local lint/Jest/typecheck/web build, and CI workflow. Noted the proposed user-profile questionnaire as unapproved. Requirements remain draft. External environments not provisioned. Feature development remains blocked. |
+| 0.3 | 22 December 2026 | Recorded GitHub remote `chris-proffyn/unspent` and successful CI run on `main`. Bootstrap remains incomplete until development environments are provisioned. Feature development remains blocked. |
